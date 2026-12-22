@@ -5,7 +5,6 @@
   <a href="https://ankitpatel-portfolio.vercel.app/"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-087F78?style=for-the-badge&amp;logo=github&amp;logoColor=white" /></a>
   <a href="https://ankitpatel-blog.vercel.app/"><img alt="Blog" src="https://img.shields.io/badge/Blog-172536?style=for-the-badge&amp;logo=rss&amp;logoColor=5EEAD4" /></a>
   <a href="https://www.linkedin.com/in/the-ankitkumarpatel/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-172536?style=for-the-badge" /></a>
-  <a href="https://leetcode.com/u/theankitpatel/"><img alt="LeetCode" src="https://img.shields.io/badge/LeetCode-172536?style=for-the-badge&amp;logo=leetcode&amp;logoColor=FFB454" /></a>
   <a href="https://huggingface.co/The-AnkitPatel"><img alt="Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-172536?style=for-the-badge&amp;logo=huggingface&amp;logoColor=FFD052" /></a>
   <a href="mailto:ankitkumarpatel357@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-172536?style=for-the-badge&amp;logo=gmail&amp;logoColor=FCA5A5" /></a>
 </p>
@@ -27,9 +26,15 @@
 
 ## Open source
 
-### <img src="https://github.com/open-telemetry.png?size=64" alt="" width="25" align="absmiddle" /> &nbsp;[OpenTelemetry Go](https://github.com/open-telemetry/opentelemetry-go-contrib) &nbsp; <sub>6 merged PRs</sub>
+### <img src="https://github.com/open-telemetry.png?size=64" alt="" width="25" align="absmiddle" /> &nbsp;[OpenTelemetry Go](https://github.com/open-telemetry/opentelemetry-go-contrib) &nbsp; <sub><a href="https://github.com/open-telemetry/community/issues/3935">GitHub Organization Member</a> &nbsp; · &nbsp; 6 merged PRs</sub>
 
-When middleware copies a Go request, the router stores the matched route on the copy. The outer handler can end up with a span named just `GET`. I added `RouteMiddleware` to preserve the route in traces and HTTP metrics. [#10096](https://github.com/open-telemetry/opentelemetry-go-contrib/pull/10096)
+I work on OpenTelemetry’s Go libraries, which help developers trace requests and measure service performance. My contributions cover HTTP instrumentation, AWS SDK error reporting and configuration for telemetry exporters.
+
+**Keeping route names in traces and metrics** &nbsp; [#10096](https://github.com/open-telemetry/opentelemetry-go-contrib/pull/10096)
+
+A trace that says only `GET` makes it hard to tell which endpoint was slow. If middleware copied the request, Go’s router recorded the matched route on the copy. The outer handler never saw it.
+
+I added `WithRouteTracking()` and `RouteMiddleware` to `otelhttp`. With tracking enabled, the span shows `GET /items/{id}` and HTTP metrics carry the same route template. My regression tests cover nested routers, handler panics and unmatched requests.
 
 | Package | What changed | Merged |
 | :-- | :-- | :-- |
@@ -58,6 +63,16 @@ When middleware copies a Go request, the router stores the matched route on the 
 </details>
 
 ## Projects
+
+### HimRide &nbsp; <sub>Project Lead &amp; Architect</sub>
+
+`TypeScript` `NestJS` `PostgreSQL` `Redis` `React Native` `Expo`
+
+I led development of HimRide, a mobility platform for Uttarakhand. I designed the backend for two mobile apps and an operations dashboard, and built the booking flow from seat reservation to driver payout.
+
+- **Driver dispatch.** In the mountains, the closest driver on a map can be a long drive away. I used H3 and Redis `GEOSEARCH` to find candidates, then matched groups of riders and drivers with the Hungarian algorithm to reduce total pickup time.
+- **Live tracking.** I connected the rider app, driver app and dashboard through Socket.IO and Redis Pub/Sub so all three show the same trip status and driver location.
+- **Payments and settlements.** I built an append-only, double-entry ledger in PostgreSQL. Idempotency keys prevent duplicate payment orders after a network drop, and a consistent wallet locking order prevents circular waits.
 
 ### [NetPredict](https://github.com/The-AnkitPatel/NetPredict) &nbsp; <sub>Network forecasting</sub>
 
@@ -92,13 +107,7 @@ Run a simulated incident, open the What-If Scenario Lab and divert 20% of the tr
 </td>
 </tr>
 <tr>
-<td valign="top" width="50%">
-<h3>HimRide</h3>
-<sub>TRANSIT &nbsp; / &nbsp; BOOKING AND SETTLEMENTS</sub>
-<p>Built seat reservations and a settlement ledger for a transit booking system. Switching to append-only entries raised throughput from <b>230 to 695 settlements/s</b> and cut p99 latency from <b>1.8 s to 146 ms</b> in my benchmarks.</p>
-<code>NestJS</code> <code>PostgreSQL</code> <code>Redis</code>
-</td>
-<td valign="top" width="50%">
+<td valign="top" colspan="2">
 <h3><a href="https://github.com/The-AnkitPatel/NexusOps">NexusOps</a></h3>
 <sub>AI SYSTEMS &nbsp; / &nbsp; RETRIEVAL AND TRACING</sub>
 <p>A single support question can involve both a ticket and a policy document. NexusOps routes it to SQL, document search or both, then traces tool calls and token use with OpenTelemetry.</p>
@@ -110,16 +119,28 @@ Run a simulated incident, open the What-If Scenario Lab and divert 20% of the tr
 ## Engineering toolkit
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=go,cpp,python,ts,postgres,redis,docker,linux,git,githubactions,fastapi,nestjs,react,nextjs,bash,nginx&amp;perline=8&amp;theme=dark" alt="Go, C++, Python, TypeScript, PostgreSQL, Redis, Docker, Linux, Git, GitHub Actions, FastAPI, NestJS, React, Next.js, Bash and Nginx" width="440" />
+  <img src="https://skillicons.dev/icons?i=go,ts,python,cpp,c,js,postgres,redis,prisma,fastapi,nestjs,nodejs,linux,docker,kubernetes,aws,gcp,nginx,grafana,githubactions,react,nextjs,tailwind,git&amp;perline=12&amp;theme=dark" alt="Go, TypeScript, Python, C++, C, JavaScript, PostgreSQL, Redis, Prisma, FastAPI, NestJS, Node.js, Linux, Docker, Kubernetes, AWS, Google Cloud, Nginx, Grafana, GitHub Actions, React, Next.js, Tailwind CSS and Git" width="600" />
 </p>
 
-| Area | Tools I use |
-| :-- | :-- |
-| Languages | Go, C++, Python, TypeScript, JavaScript, SQL, Bash |
-| Servers & storage | FastAPI, NestJS, Node.js, gRPC, PostgreSQL, Redis, Nginx |
-| Observability & systems | OpenTelemetry, Prometheus, Linux, eBPF, POSIX sockets, GDB, <code>strace</code> |
-| Forecasting | LightGBM, TreeSHAP, PyTorch, pandas, conformal prediction |
-| Interfaces & delivery | React, Next.js, Tailwind CSS, Playwright, Docker, GitHub Actions |
+<div align="center">
+<table width="100%">
+<thead>
+<tr><th align="left" width="200">Area</th><th align="left" width="760">Tools and technologies</th></tr>
+</thead>
+<tbody>
+<tr><td align="left" valign="top"><strong>Languages</strong></td><td align="left">Go, TypeScript, Python, C++, C, JavaScript, SQL, Bash</td></tr>
+<tr><td align="left" valign="top"><strong>Backend &amp; APIs</strong></td><td align="left">NestJS, Node.js, Express, FastAPI, REST, gRPC, WebSockets, Socket.IO, SSE</td></tr>
+<tr><td align="left" valign="top"><strong>Storage &amp; queues</strong></td><td align="left">PostgreSQL, Redis, SQLite, Prisma, BullMQ, Redis Streams, Pub/Sub</td></tr>
+<tr><td align="left" valign="top"><strong>Observability</strong></td><td align="left">OpenTelemetry, OTLP, Prometheus, Grafana, Cloud Trace</td></tr>
+<tr><td align="left" valign="top"><strong>Linux &amp; networks</strong></td><td align="left">Linux, TCP/IP, POSIX sockets, eBPF, systemd, GDB, strace</td></tr>
+<tr><td align="left" valign="top"><strong>Infrastructure</strong></td><td align="left">AWS, Google Cloud, Docker, Docker Compose, Kubernetes, Helm, Terraform, Nginx</td></tr>
+<tr><td align="left" valign="top"><strong>Interfaces</strong></td><td align="left">React, Next.js, React Native, Expo, Vite, Tailwind CSS, PyQt6, Streamlit</td></tr>
+<tr><td align="left" valign="top"><strong>Dev tools &amp; CI</strong></td><td align="left">Git, GitHub Actions, Turborepo, Go testing, pytest, Jest, Playwright</td></tr>
+<tr><td align="left" valign="top"><strong>ML &amp; forecasting</strong></td><td align="left">LightGBM, scikit-learn, PyTorch, NumPy, pandas, TreeSHAP, conformal prediction</td></tr>
+<tr><td align="left" valign="top"><strong>AI &amp; retrieval</strong></td><td align="left">Gemini, Vertex AI, RAG, BM25, embeddings, reciprocal rank fusion</td></tr>
+</tbody>
+</table>
+</div>
 
 ## Education & credentials
 
